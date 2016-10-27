@@ -10,7 +10,7 @@ A microservice first tries to
 
 The term [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) is taken from the Spring Cloud reference manual [[SCRef](SCRef)] and describes that a microservice (MS) first accesses the service registry to get a reference to the config server. After the actual deployed CS instance has been resolved the microservice uses that reference to get the application configuration from it. This chapter describes how to setup all three components MS1, SR and CS locally (stage DEV) as well as on the Heroku Platform.
 
-## Eureka First @ Service Registry
+## Configure a Eureka First Service Registry
 
 To make the SR aware of [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) we need to enable CS discovery in the SR bootstrap configuration (i.e. `bootstrap.yml`). This is not clearly described in the [docs](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap). It took me a while to figure out that CS discovery needs to be enabled in SR and not in the MS configuration. However the following must be enabled in SR bootstrap configuration:
 
@@ -28,7 +28,7 @@ Beside the service discovery is enable we define the CS serviceId. This must mat
 
 Find the complete bootstrap configuration of the OpenWMS.org service registry [here](https://github.com/spring-labs/org.openwms.services/blob/master/src/main/resources/bootstrap.yml).
 
-## Eureka First @ Config Server
+## Configure a Eureka First Config Server
 
 The CS has no special configuration to get Eureka First working. It's just the `spring.application.name` that must be configured and need to match the `serviceId` as configured in SR. We consequently use `openwms-config` as CS name. Like other services that use the SR, the Eureka `serviceUrl` must be configured to register CS with SR.
 
