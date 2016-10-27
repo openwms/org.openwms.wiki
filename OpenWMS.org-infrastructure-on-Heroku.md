@@ -26,6 +26,8 @@ spring:
 
 Beside the service discovery is enable we define the CS serviceId. This must match the `spring.application.name` of the CS service.
 
+Find the complete bootstrap configuration of the OpenWMS.org service registry [here](https://github.com/spring-labs/org.openwms.services/blob/master/src/main/resources/bootstrap.yml).
+
 # Heroku
 
 # References
