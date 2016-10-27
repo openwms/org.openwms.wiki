@@ -73,6 +73,15 @@ eureka:
 ```
 We added some `eureka.instance.*` properties to access the CS from a MSx through the SR. Notice that some of them were used because ssl is enabled for all services. All properties of the `metadataMap` are passed-through to the CS by the SR.
 
+Finally we add the CS properties to define what tenant to use (property `label`), that the application should fail when the CS is not available and the uri to ??? 
+```
+spring:
+  cloud:
+    config:
+      label: ${owms.tenant:master}
+      fail-fast: true
+      uri: https://user:sa@openwms-configuration.herokuapp.com:443
+```
 # Heroku
 
 # References
