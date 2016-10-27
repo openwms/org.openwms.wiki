@@ -8,11 +8,11 @@ A microservice first tries to
 
 # Eureka First Bootstrap
 
-The term [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) is taken from the Spring Cloud reference manual [[SCRef](SCRef)] and describes that a microservice (MS) first accesses the service registry to get a reference to the config server. After the actual deployed CS instance has been resolved the microservice uses that reference to get the application configuration from it. This chapter describes how to setup all three components MS1, SR and CS locally (stage DEV) as well as on the Heroku Platform.
+The term [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) is taken from the Spring Cloud reference manual [[SCRef](SCRef)] and describes the scenario where a microservice (MSx) accesses the service registry first to get a reference to the config server. After the actual deployed CS instance has been resolved the microservice uses that reference to fetch the application configuration. This chapter describes how to setup all three components MSx, SR and CS locally (stage DEV) as well as on the Heroku Platform.
 
 ## Configure a Eureka First Service Registry
 
-To make the SR aware of [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) we need to enable CS discovery in the SR bootstrap configuration (i.e. `bootstrap.yml`). This is not clearly described in the [docs](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap). It took me a while to figure out that CS discovery needs to be enabled in SR and not in the MS configuration. However the following must be enabled in SR bootstrap configuration:
+To make the SR aware of [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) we need to enable CS discovery in the SR bootstrap configuration (i.e. `bootstrap.yml`). This is not clearly described in the [docs](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap). It took me some time to figure out that CS discovery needs to be enabled in SR and not in the MSx configuration. However the following must be enabled in SR bootstrap configuration:
 
 ```
 spring:
@@ -24,13 +24,13 @@ spring:
         serviceId: openwms-config
 ```
 
-Beside the service discovery is enable we define the CS serviceId. This must match the `spring.application.name` of the CS service.
+Beside enabling the service discovery we define the CS serviceId. This must match the `spring.application.name` of the CS service.
 
 Find the complete bootstrap configuration of the OpenWMS.org service registry [here](https://github.com/spring-labs/org.openwms.services/blob/master/src/main/resources/bootstrap.yml).
 
 ## Configure a Eureka First Config Server
 
-The CS has no special configuration to get Eureka First working. It's just the `spring.application.name` that must be configured and need to match the `serviceId` as configured in SR. We consequently use `openwms-config` as CS name. Like other services that use the SR, the Eureka `serviceUrl` must be configured to register CS with SR.
+The CS does not need any special configuration to get Eureka First working. It's just the `spring.application.name` that must be configured and need to match the `serviceId` as configured in SR. We consequently use `openwms-config` as CS name. Like other services that use the SR, the Eureka `serviceUrl` must be configured to register CS with SR.
 
 ```
 spring:
@@ -44,9 +44,17 @@ eureka:
 
 The complete boostrap configuration of the CS can be found [here](https://github.com/spring-labs/org.openwms.configuration/blob/master/src/main/resources/bootstrap.yml).
 
-## Configuration of microservices
+## Configure a Eureka First Microservice
 
-The Eureka First approach needs some more additional configuration properties of the microservices using CS and SR. 
+All OpenWMS.org microservices use the [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) setup to get the configuration from a CS resolved by the SR. Therefor the SR location must be known by a MSx. This piece of bootstrap configuration is necessary for all microservices:
+
+```
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${owms.eureka.url:https://user:sa@127.0.0.1}:${owms.eureka.port:8761}/eureka/
+```
+
 
 # Heroku
 
