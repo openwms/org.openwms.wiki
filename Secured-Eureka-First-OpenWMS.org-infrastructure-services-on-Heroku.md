@@ -44,6 +44,10 @@ eureka:
 
 The complete boostrap configuration of the CS can be found [here](https://github.com/spring-labs/org.openwms.configuration/blob/master/src/main/resources/bootstrap.yml).
 
+## Configuration of microservices
+
+The Eureka First approach needs some more additional configuration properties of the microservices using CS and SR. 
+
 # Heroku
 
 # References
