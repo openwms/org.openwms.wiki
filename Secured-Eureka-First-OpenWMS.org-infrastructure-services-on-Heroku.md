@@ -30,7 +30,7 @@ Find the complete bootstrap configuration of the OpenWMS.org service registry [h
 
 ## Configure a Eureka First Config Server
 
-The CS does not need any special configuration to get Eureka First working. It's just the `spring.application.name` that must be configured and need to match the `serviceId` as configured in SR. We consequently use `openwms-config` as CS name. Like other services that use the SR, the Eureka `serviceUrl` must be configured to register CS with SR.
+The CS does not need any special configuration to get Eureka First working. It's just the `spring.application.name` that must be configured and need to match the `serviceId` as configured in SR. We consequently use `openwms-config` as name for CS. Like other services that use the SR, the Eureka `serviceUrl` must be configured to register CS with SR.
 
 ```
 spring:
@@ -46,7 +46,7 @@ The complete boostrap configuration of the CS can be found [here](https://github
 
 ## Configure a Eureka First Microservice
 
-All OpenWMS.org microservices use the [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) setup to get the configuration from a CS resolved by the SR. Therefor the SR location must be known by a MSx. This piece of bootstrap configuration is necessary for all microservices:
+All OpenWMS.org microservices use the [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) approach to get the configuration from a CS resolved by the SR. Therefor the SR location must be known by a MSx. This piece of bootstrap configuration is necessary for all microservices to lookup the SR:
 
 ```
 eureka:
@@ -54,7 +54,24 @@ eureka:
     serviceUrl:
       defaultZone: ${owms.eureka.url:https://user:sa@127.0.0.1}:${owms.eureka.port:8761}/eureka/
 ```
-
+We now expand this configuration to looks like this:
+```
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: https://user:sa@openwms-services.herokuapp.com/eureka/
+  instance:
+    hostname: openwms-services.herokuapp.com
+    secure-port-enabled: true
+    non-secure-port-enabled: false
+    statusPageUrl: https://${eureka.instance.hostName}:80/info
+    healthCheckUrl: https://${eureka.instance.hostName}:80/health
+    homePageUrl: https://${eureka.instance.hostName}:80/
+    metadataMap:
+      username: ${owms.eureka.username}
+      password: ${owms.eureka.password}
+```
+We added some `eureka.instance.*` properties to access the CS from a MSx through the SR. Notice that some of them were used because ssl is enabled for all services. All properties of the `metadataMap` are passed-through to the CS by the SR.
 
 # Heroku
 
