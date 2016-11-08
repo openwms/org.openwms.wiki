@@ -42,12 +42,15 @@ spring:
   cloud:
     config:
       discovery:
-        # Provide a config server discovery to clients
         enabled: true
         serviceId: openwms-config
+      username: user
+      password: sa
 ```
 
-Beside enabling the service discovery we define the CS serviceId. This must match the `spring.application.name` of the CS service.
+Beside enabling the service discovery we define the CS serviceId. This must match the `spring.application.name` of the CS service and provide credentials to access the CS. These credentials are overridden in the environment properties of the Heroku application:
+
+![Eureka Properties](https://github.com/openwms/org.openwms/blob/master/src/docs/res/wiki/post1-eureka-props.png)
 
 Find the complete bootstrap configuration of the OpenWMS.org service registry [here](https://github.com/spring-labs/org.openwms.services/blob/master/src/main/resources/bootstrap.yml).
 
