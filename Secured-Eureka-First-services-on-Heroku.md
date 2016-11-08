@@ -10,7 +10,7 @@ All services in all stages (IT, PTA & PROD) must be protected with BASIC authent
 
 For BASIC authentication, each microservice has default credentials set that are overridden by those that are loaded from the config server.
 
-The default configuration of the common-service looks like
+The [default configuration](https://github.com/openwms/org.openwms.common.service/blob/master/src/main/resources/bootstrap.yml) of the common-service looks like
 
 ```
 security:
@@ -18,7 +18,7 @@ security:
     password: sa
 ```
 
-whereas the config server serves the following configuration to the common-service at startup:
+whereas the config server serves the following [configuration](https://github.com/spring-labs/org.openwms.projects.config/blob/ZILE/common-service.yml) to the common-service at startup:
 
 ```
 security:
