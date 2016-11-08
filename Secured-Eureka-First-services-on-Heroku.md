@@ -35,10 +35,6 @@ The term [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-
 
 ## Configure a Eureka First Service Registry
 
-After all microservices got a references to the current deployed config server instance, they can obtain access to the CS.
-
-![Access CS](https://github.com/openwms/org.openwms/blob/master/src/docs/res/wiki/post1-access_cs.png)
-
 To make the SR aware of [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) we need to enable CS discovery in the SR bootstrap configuration (i.e. `bootstrap.yml`). This is not clearly described in the [docs](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap). It took me some time to figure out that CS discovery needs to be enabled in SR and not in the MSx configuration. However the following must be enabled in SR bootstrap configuration:
 
 ```
@@ -59,6 +55,10 @@ Beside enabling the service discovery we define the CS serviceId. This must matc
 Find the complete bootstrap configuration of the OpenWMS.org service registry [here](https://github.com/spring-labs/org.openwms.services/blob/master/src/main/resources/bootstrap.yml).
 
 ## Configure a Eureka First Config Server
+
+After all microservices got a references to the current deployed config server instance, they can obtain access to the CS.
+
+![Access CS](https://github.com/openwms/org.openwms/blob/master/src/docs/res/wiki/post1-access_cs.png)
 
 The CS does not need any special configuration to get Eureka First working. It's just the `spring.application.name` that must be configured and need to match the `serviceId` as configured in SR. We consequently use `openwms-config` as name for CS. Like other services that use the SR, the Eureka `serviceUrl` must be configured to register CS with SR. Here we divided the yml configuration file into two sections. The first (default) section is always active and the second section gets activated with the Spring profile "CLOUD" and overrides the defaults. By default, during development, we don't use SSL and go with default BASIC auth credentials. The password and the eureka settings are overridden in a cloud environment like Heroku.
 
