@@ -1,6 +1,9 @@
 The deployment and composition of microservices need to have some additional infrastructure services, like a service registry or a config server around. Each deployed microservice is getting its application configuration from a central config service (CS) and registers itself with a service registry (SR) that is also deployed as a microservice. Basically this guide is based on the Spring Cloud reference documentation [[SCRef](SCRef)] and describes in more detail how infrastructure services are setup in a secured and [Eureka First](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) way on Heroku. Most examples provided by the Spring team, are based on CloudFoundry - here we deploy to Heroku.
 
-![Scneario](https://github.com/openwms/org.openwms/blob/master/src/docs/res/wiki/post1-scenario.png)
+![Scenario](https://github.com/openwms/org.openwms/blob/master/src/docs/res/wiki/post1-scenario.png)
+
+(1) In the scenario described here an Arduino device is sending string messages to a tcp/ip driver component (based on Spring Messaging). (2) The driver transforms and routes the message to the TMS Routing Service. This services calls the Location Service (3) and the Transportation Service (4) to enhance the context information needed to handle the origin message. (5) With all context information available, a decision matrix is called to lookup the correct business flow. The flow is then loaded and processed by the Activiti engine.
+
 # Secured
 
 All services in all stages (IT, PTA & PROD) must be protected with BASIC authentication as described in the Spring manuals. BASIC auth is sufficient for service-to-service communication whereas OAuth2 with JWT tokens is the preferred way to use with web applications.
