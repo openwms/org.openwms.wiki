@@ -35,6 +35,10 @@ The term [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-
 
 ## Configure a Eureka First Service Registry
 
+After all microservices got a references to the current deployed config server instance, they can obtain access to the CS.
+
+![Access CS](https://github.com/openwms/org.openwms/blob/master/src/docs/res/wiki/post1-access_cs.png)
+
 To make the SR aware of [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) we need to enable CS discovery in the SR bootstrap configuration (i.e. `bootstrap.yml`). This is not clearly described in the [docs](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap). It took me some time to figure out that CS discovery needs to be enabled in SR and not in the MSx configuration. However the following must be enabled in SR bootstrap configuration:
 
 ```
