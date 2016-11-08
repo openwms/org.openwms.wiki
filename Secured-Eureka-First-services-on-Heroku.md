@@ -8,7 +8,24 @@ The deployment and composition of microservices need to have some additional inf
 
 All services in all stages (IT, PTA & PROD) must be protected with BASIC authentication as described in the Spring manuals. BASIC auth is sufficient for service-to-service communication whereas OAuth2 with JWT tokens is the preferred way to use with web applications.
 
-A microservice first tries to 
+For BASIC authentication, each microservice has default credentials set that are overridden by those that are loaded from the config server.
+
+The default configuration of the common-service looks like
+
+```
+security:
+  user:
+    password: sa
+```
+
+whereas the config server serves the following configuration to the common-service at startup:
+
+```
+security:
+  user:
+    password: '{cipher}AQCBEJQaBHFtllY7nn......VoAKLic='
+```
+
 
 # Eureka First Bootstrap
 
