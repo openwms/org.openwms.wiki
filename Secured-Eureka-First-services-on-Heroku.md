@@ -28,6 +28,8 @@ security:
 
 The config server will decrypt the cipher and send it to the microservice.
 
+The SpringBoot starter for Activiti is less flexible to hook into the security configuration, hence we needed to override the security complete with the same security configuration we use for all other microservices. 
+
 # Eureka First Bootstrap
 
 ![Access Eureka](https://github.com/openwms/org.openwms/blob/master/src/docs/res/wiki/post1-access_eureka.png)
