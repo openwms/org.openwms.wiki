@@ -32,7 +32,7 @@ The config server will decrypt the cipher and send it to the microservice.
 
 ![Access Eureka](https://github.com/openwms/org.openwms/blob/master/src/docs/res/wiki/post1-access_eureka.png)
 
-The term [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) is taken from the Spring Cloud reference manual [[SCRef](SCRef)] and describes the scenario where a microservice (MSx) accesses the service registry first to get a reference to the config server. After the actual deployed CS instance has been resolved the microservice uses that reference to fetch the application configuration. This chapter describes how to setup all three components MSx, SR and CS locally (stage DEV) as well as on the Heroku Platform.
+The term [Eureka First Bootstrap](http://projects.spring.io/spring-cloud/spring-cloud.html#eureka-first-bootstrap) is taken from the Spring Cloud reference manual [[SCRef](SCRef)] and describes the scenario where a microservice (MSx) first accesses the service registry to get a reference to the config server. After the actual deployed CS instance has been resolved the microservice uses that reference to fetch the application configuration. This chapter describes how to setup all three components MSx, SR and CS locally (stage DEV) as well as on the Heroku Platform.
 
 ## Configure a Eureka First Service Registry
 
