@@ -150,15 +150,20 @@ eureka:
 ```
 We added some `eureka.instance.*` properties to override the default settings. The hostname is now set to the hostname of the deployed cloud application. In production we're going to use secured socket connections only and override the defaults as well. We also need to override the default URL in order to point to the SSL endpoints. The values in the metadataMap are passed-though by the SR to all clients of the microservice.
 
-Finally we add the CS properties to define what tenant to use (property `label`), that the application should fail when the CS is not available and the uri to ??? 
+Finally we add the CS properties to define what tenant to use (property `label`), that the application should fail when the CS is not available and that the CS (with serviceId openwms-config) needs to be discovered at startup.
 ```
 spring:
   cloud:
     config:
       label: ${owms.tenant:master}
       fail-fast: true
-      uri: https://user:sa@openwms-configuration.herokuapp.com:443
+      discovery:
+        enabled: true
+        service-id: openwms-config
+
 ```
+
+When the microservice starts up, it will contact the 
 # Heroku
 
 # References
