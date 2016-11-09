@@ -167,7 +167,9 @@ Find [here](https://github.com/openwms/org.openwms/blob/master/org.openwms.commo
 
 # Heroku
 
-In this example all microservices, except the `tcpip-driver`, are deployed on Heroku cloud platform. The `tcpip-driver` need to be instantiated only once and must sit close to the physical hardware devices. Each 
+In this example all microservices, except the `tcpip-driver`, are deployed on Heroku cloud platform. The `tcpip-driver` need to be instantiated only once and must sit close to the physical hardware devices. Each microservice implementation has been extracted into an own git repository with a separate Jenkins build pipeline and a Procfile. The latter is something like a deployment descriptor for Heroku to tell Heroku how to start the dyno and what Spring profile to activate ("CLOUD")
+
+At startup we're currently loading some initial test data of the demo project [ZILE](https://github.com/spring-labs/org.openwms.projects.config/tree/ZILE)
 
 
 # References
