@@ -167,6 +167,9 @@ Find [here](https://github.com/openwms/org.openwms/blob/master/org.openwms.commo
 
 # Heroku
 
+In this example all microservices, except the `tcpip-driver`, are deployed on Heroku cloud platform. The `tcpip-driver` need to be instantiated only once and must sit close to the physical hardware devices. Each 
+
+
 # References
 
 RefId | Link
