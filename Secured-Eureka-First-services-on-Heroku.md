@@ -165,7 +165,6 @@ spring:
 
 Find [here](https://github.com/openwms/org.openwms/blob/master/org.openwms.common/org.openwms.common.comm/src/main/java/org/openwms/common/comm/req/HttpRequestMessageHandler.java) a configured `RestTemplate` to access the example `common-service`.
 
-When the microservice starts up, it will contact the 
 # Heroku
 
 # References
