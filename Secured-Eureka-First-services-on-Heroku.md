@@ -57,11 +57,11 @@ Find the complete bootstrap configuration of the OpenWMS.org service registry [h
 
 ## Configure a Eureka First Config Server
 
-After all microservices got a references to the current deployed config server instance, they can obtain access to the CS.
+After all microservices got a reference to the current deployed config server instance, they can access the CS.
 
 ![Access CS](https://github.com/openwms/org.openwms/blob/master/src/docs/res/wiki/post1-access_cs.png)
 
-The CS does not need any special configuration to get Eureka First working. It's just the `spring.application.name` that must be configured and need to match the `serviceId` as configured in SR. We consequently use `openwms-config` as name for CS. Like other services that use the SR, the Eureka `serviceUrl` must be configured to register CS with SR. Here we divided the yml configuration file into two sections. The first (default) section is always active and the second section gets activated with the Spring profile "CLOUD" and overrides the defaults. By default, during development, we don't use SSL and go with default BASIC auth credentials. The password and the eureka settings are overridden in a cloud environment like Heroku.
+The CS does not need any specific configuration to get Eureka First working. It's just the `spring.application.name` that must be configured and need to match the `serviceId` as configured in SR earlier. We consequently use `openwms-config` as the name for CS. Like other services that use the SR, the Eureka `serviceUrl` must be configured to register CS with SR. Here we divided the yml configuration file into two sections. The first (default) section is always active and the second section becomes active with the Spring profile "CLOUD" and overrides the defaults. By default (in development) we don't use SSL and go with default BASIC auth credentials. The password and the eureka settings are overridden in a cloud environment like Heroku.
 
 ```
 spring:
@@ -91,7 +91,7 @@ spring:
 
 security:
   user:
-    password: '{cipher}AQAVmwzi/JEKNgFSPOXYSabqxPGBQFao1cIy2w53OKrAgNB/1fJp1U4rVlASQ1BNO8uhswXhy7PwtsAEWECGY6+cVNMnU9Q9P9xnvJxP7gdjhIzqLkGXm6bU8pSHTkcq8nAvFE4O/4ttQzhQRjdVOaUV/j5hGuS7yhHuvtxGPvc8w7A8eytJZVTGoWupDPq+cUSQbno72ceVenijeD2/IPJAbXdrATcFODnU79DVJSww47tF61P5Z5F87XxM4VAciYATJJyt8Y2XEtdvRvyQhECPy9+MSbMLqH8bop5DYYZaVZMfEqweYs9AqtTNop5GYbVU+OMTXcxl6+Uq/iSSfeVJX2XQRGlLLF/tRrrrQx5w6StThQVEMmZFlh2i9A5jxms='
+    password: '{cipher}AQAVmwzi/JEKNgFSPOXYSabqxP.....A5jxms='
 
 eureka:
   instance:
@@ -103,7 +103,7 @@ eureka:
     homePageUrl: https://${eureka.instance.hostName}/
 ```
 
-In contrast to other MS, the CS is shipped with a keystore file that is used to decrypt keys in form of '{cipher:xxx}'. Everytime the config server reads configuration with this cipher prefix it tries to decrypt the value with the key stored in the keystore. All keystore passwords are again set in the Heroku environment properties of the CS and not stored along the project source code, like it shown in almost all sample applications!
+In contrast to other MS, the CS is shipped with a keystore file that is used to decrypt keys in form of '{cipher:xxx}'. Everytime the config server reads configuration values like this, it tries to decrypt the value with the key stored in the keystore. All keystore passwords are configured as Heroku environment properties of the CS and not stored along the project source code, like it is shown in almost all sample applications!
 
 The following properties need to be set as Heroku env vars of the CS:
 
