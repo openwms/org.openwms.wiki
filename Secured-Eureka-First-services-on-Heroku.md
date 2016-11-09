@@ -149,7 +149,7 @@ eureka:
       password: ${owms.eureka.password}
       protocol: https
 ```
-We added some `eureka.instance.*` properties to override the default settings. The hostname is now set to the hostname of the deployed cloud application. In production we're going to use secured socket connections only and override the defaults as well. We also need to override the default URL in order to point to the SSL endpoints. The values in the metadataMap are passed-though by the SR to all clients of the microservice.
+We added some `eureka.instance.*` properties to override the default settings. The hostname is now set to the hostname of the deployed cloud application. In production we're going to use secured socket connections only and override the defaults as well. We also need to override some default URL endpoints because we've SSL configured. The SR is passing all values of the metadataMap to all clients of the microservice. The property with key `protocol` is a custom property that is used by a clients `RestTemplate` to build the correct URL.
 
 Finally we add the CS properties to define what tenant to use (property `label`), that the application should fail when the CS is not available and that the CS (with serviceId openwms-config) needs to be discovered at startup.
 ```
@@ -161,8 +161,9 @@ spring:
       discovery:
         enabled: true
         service-id: openwms-config
-
 ```
+
+Find [here](https://github.com/openwms/org.openwms/blob/master/org.openwms.common/org.openwms.common.comm/src/main/java/org/openwms/common/comm/req/HttpRequestMessageHandler.java) a configured `RestTemplate` to access the example `common-service`.
 
 When the microservice starts up, it will contact the 
 # Heroku
