@@ -123,26 +123,32 @@ All OpenWMS.org microservices use the [Eureka First Bootstrap](http://projects.s
 eureka:
   client:
     serviceUrl:
-      defaultZone: ${owms.eureka.url:https://user:sa@127.0.0.1}:${owms.eureka.port:8761}/eureka/
-```
-We now expand this configuration to looks like this:
-```
-eureka:
-  client:
-    serviceUrl:
-      defaultZone: https://user:sa@openwms-services.herokuapp.com/eureka/
+      defaultZone: ${owms.eureka.url}/eureka
   instance:
-    hostname: openwms-services.herokuapp.com
+    metadata-map:
+      username: user
+      password: ${security.user.password}
+      protocol: http
+```
+We now expand this (default) configuration with another section that gets enabled with Spring profile CLOUD and that looks like this:
+```
+---
+spring:
+  profiles: CLOUD
+eureka:
+  instance:
+    hostname: openwms-common-services.herokuapp.com
     secure-port-enabled: true
     non-secure-port-enabled: false
-    statusPageUrl: https://${eureka.instance.hostName}:80/info
-    healthCheckUrl: https://${eureka.instance.hostName}:80/health
-    homePageUrl: https://${eureka.instance.hostName}:80/
+    statusPageUrl: https://${eureka.instance.hostName}/info
+    healthCheckUrl: https://${eureka.instance.hostName}/health
+    homePageUrl: https://${eureka.instance.hostName}/
     metadataMap:
       username: ${owms.eureka.username}
       password: ${owms.eureka.password}
+      protocol: https
 ```
-We added some `eureka.instance.*` properties to access the CS from a MSx through the SR. Notice that some of them were used because ssl is enabled for all services. All properties of the `metadataMap` are passed-through to the CS by the SR.
+We added some `eureka.instance.*` properties to override the default settings. The hostname is now set to the hostname of the deployed cloud application. In production we're going to use secured socket connections only and override the defaults as well. We also need to override the default URL in order to point to the SSL endpoints. The values in the metadataMap are passed-though by the SR to all clients of the microservice.
 
 Finally we add the CS properties to define what tenant to use (property `label`), that the application should fail when the CS is not available and the uri to ??? 
 ```
