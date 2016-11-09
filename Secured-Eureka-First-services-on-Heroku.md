@@ -116,6 +116,8 @@ encrypt.keyStore.password
 
 **Notice the camelCase naming and be careful not to use kebap-case here!! keyStore instead of key-store. The latter does not work!**
 
+A second note to Spring profiles. You may need to define several profiles at startup as a comma separated list. This leads to some trouble, when the config server tries to fetch configuration. Given two profiles CLOUD,H2 the CS searches for config files named <application.name>-CLOUD,H2.yml.
+
 The complete boostrap configuration of the CS can be found [here](https://github.com/spring-labs/org.openwms.configuration/blob/master/src/main/resources/bootstrap.yml).
 
 ## Configure a Eureka First Microservice
