@@ -8,7 +8,7 @@ The deployment and composition of microservices need to have some additional inf
 
 All services in all stages (IT, PTA & PROD) must be protected with BASIC authentication as described in the Spring manuals. BASIC auth is sufficient for service-to-service communication whereas OAuth2 with JWT tokens is the preferred way to use with web applications.
 
-For BASIC authentication, each microservice has default credentials set that are overridden by those that are loaded from the config server.
+For BASIC authentication, all microservice have default credentials defined that are overridden with those fetched from the config server.
 
 The [default configuration](https://github.com/openwms/org.openwms.common.service/blob/master/src/main/resources/bootstrap.yml) of the common-service looks like
 
