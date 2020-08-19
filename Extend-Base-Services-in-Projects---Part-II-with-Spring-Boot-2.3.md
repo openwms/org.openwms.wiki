@@ -32,6 +32,6 @@ So here we take the (extracted) COMMON Service as the base image and copy the Pu
 
 Advantage in contrast to solution Part I: Not on a builder level, here on container level
 
-What still is not that nice:
+What is still not that nice:
 - This solution is kinda Decorator pattern. An image can only be extended by one strategy at a time. So if multiple strategies are required they must each extend the other.
 - Hard at development time. Because the extension has no Boot starter class and cannot simply be started. The starter is still in the base image.
